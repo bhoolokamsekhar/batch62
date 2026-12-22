@@ -21,6 +21,51 @@ pipeline {
         }
     }
 
+    pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Starting Jenkins Pipeline'
+            }
+        }
+
+        stage('Check Python') {
+            steps {
+                sh 'python3 --version'
+            }
+        }
+
+        stage('Execute Python File') {
+            steps {
+                sh 'python3 test.py'
+            }
+        }
+    }
+    pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Starting Jenkins Pipeline'
+            }
+        }
+
+        stage('Check Python') {
+            steps {
+                sh 'python3 --version'
+            }
+        }
+
+        stage('Execute Python File') {
+            steps {
+                sh 'python3 test.py'
+            }
+        }
+    }
+
     post {
     always {
         script {
@@ -43,3 +88,5 @@ This is a diagnostic email from Jenkins.
         }
     }
 }
+
+     
