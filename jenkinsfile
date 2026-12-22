@@ -22,32 +22,22 @@ pipeline {
     }
 
     post {
-        success {
+    always {
+        script {
             emailext(
                 to: 'sekharb1242@gmail.com',
-                subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                subject: "JENKINS TEST - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                mimeType: 'text/plain',
                 body: """
-                    <h2>Jenkins Pipeline Successful!</h2>
-                    <p><b>Project:</b> ${env.JOB_NAME}</p>
-                    <p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
-                    <p><b>Status:</b> SUCCESS</p>
-                    <p><b>Build URL:</b> ${env.BUILD_URL}</p>
-                """,
-                attachLog: true
-            )
-        }
+Jenkins Pipeline Email Test
 
-        failure {
-            emailext(
-                to: 'sekharb1242@gmail.com',
-                subject: "FAILURE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                body: """
-                    <h2>Jenkins Pipeline Failed!</h2>
-                    <p><b>Project:</b> ${env.JOB_NAME}</p>
-                    <p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
-                    <p><b>Status:</b> FAILURE</p>
-                    <p><b>Build URL:</b> ${env.BUILD_URL}</p>
-                """,
+Job: ${env.JOB_NAME}
+Build: ${env.BUILD_NUMBER}
+Status: ${currentBuild.currentResult}
+Build URL: ${env.BUILD_URL}
+
+This is a diagnostic email from Jenkins.
+""",
                 attachLog: true
             )
         }
