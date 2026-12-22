@@ -1,0 +1,55 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Starting Jenkins Pipeline'
+            }
+        }
+
+        stage('Check Python') {
+            steps {
+                sh 'python3 --version'
+            }
+        }
+
+        stage('Execute Python File') {
+            steps {
+                sh 'python3 test.py'
+            }
+        }
+    }
+
+    post {
+        success {
+            emailext(
+                to: sekharb1242@gmail.com',
+                subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """
+                    <h2>Jenkins Pipeline Successful!</h2>
+                    <p><b>Project:</b> ${env.JOB_NAME}</p>
+                    <p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
+                    <p><b>Status:</b> SUCCESS</p>
+                    <p><b>Build URL:</b> ${env.BUILD_URL}</p>
+                """,
+                attachLog: true
+            )
+        }
+
+        failure {
+            emailext(
+                to: 'sekharb1242@gmail.com@gmail.com',
+                subject: "FAILURE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """
+                    <h2>Jenkins Pipeline Failed!</h2>
+                    <p><b>Project:</b> ${env.JOB_NAME}</p>
+                    <p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
+                    <p><b>Status:</b> FAILURE</p>
+                    <p><b>Build URL:</b> ${env.BUILD_URL}</p>
+                """,
+                attachLog: true
+            )
+        }
+    }
+}
