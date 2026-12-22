@@ -21,72 +21,26 @@ pipeline {
         }
     }
 
-    pipeline {
-    agent any
-
-    stages {
-        stage('Checkout') {
-            steps {
-                echo 'Starting Jenkins Pipeline'
-            }
-        }
-
-        stage('Check Python') {
-            steps {
-                sh 'python3 --version'
-            }
-        }
-
-        stage('Execute Python File') {
-            steps {
-                sh 'python3 test.py'
-            }
-        }
-    }
-    pipeline {
-    agent any
-
-    stages {
-        stage('Checkout') {
-            steps {
-                echo 'Starting Jenkins Pipeline'
-            }
-        }
-
-        stage('Check Python') {
-            steps {
-                sh 'python3 --version'
-            }
-        }
-
-        stage('Execute Python File') {
-            steps {
-                sh 'python3 test.py'
-            }
-        }
-    }
-
     post {
-    always {
-        script {
-            emailext(
-                to: 'sekharb1242@gmail.com',
-                subject: "JENKINS TEST - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                mimeType: 'text/plain',
-                body: """
-Jenkins Pipeline Email Test
+        always {
+            script {
+                emailext(
+                    to: 'sekharb1242@gmail.com',
+                    subject: "JENKINS TEST - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                    mimeType: 'text/plain',
+                    body: """
+Jenkins Pipeline Email Report
 
 Job: ${env.JOB_NAME}
 Build: ${env.BUILD_NUMBER}
 Status: ${currentBuild.currentResult}
 Build URL: ${env.BUILD_URL}
 
-This is a diagnostic email from Jenkins.
-""",
-                attachLog: true
-            )
+This is an automated email from Jenkins.
+                    """,
+                    attachLog: true
+                )
+            }
         }
     }
 }
-
-     
