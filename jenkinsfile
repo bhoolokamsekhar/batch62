@@ -24,7 +24,7 @@ pipeline {
     post {
         success {
             emailext(
-                to: sekharb1242@gmail.com',
+                to: 'sekharb1242@gmail.com',
                 subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: """
                     <h2>Jenkins Pipeline Successful!</h2>
